@@ -1,0 +1,204 @@
+/* TEO Books & Coffee: site CSS v9.0 (2026-12-02). Moved out of Tilda project head code (was "TEO styles v8.0"), served via jsDelivr. Same rules, same order.
+   History: TEO styles v8.0 (2026-12-01). All site CSS in one block, in the order it used to load: the former custom.css first, then the fix layers v1.3 to v5. Scripts follow, each with its note. Add new CSS at the end of this block under a dated heading; custom.css is not used any more. Tilda limit for this field: 64 KB, keep notes short. */
+/* ===== former custom.css ===== */
+/* TEO arrow motion: one shared micro-interaction for every directional arrow in buttons and text links.
+   Only the arrow moves; the label and button size never change (translate does not affect layout).
+   Right arrows move 4px right. For a left arrow add the class teo-arrow-left to the arrow element: it moves 4px left. */
+.t396 .tn-atom__button-icon{translate:0 0;transition:translate .22s ease-out}
+@media (hover:hover) and (pointer:fine){
+.t396 .tn-atom:hover .tn-atom__button-icon{translate:4px 0}
+.t396 .tn-atom:hover .tn-atom__button-icon.teo-arrow-left{translate:-4px 0}
+}
+.t396 .tn-atom:focus-visible .tn-atom__button-icon{translate:4px 0}
+.t396 .tn-atom:focus-visible .tn-atom__button-icon.teo-arrow-left{translate:-4px 0}
+.t396 .tn-elem[data-elem-type="button"] .tn-atom:focus-visible{outline:2px solid #fefcf6;outline-offset:2px;box-shadow:0 0 0 2px #0f0f0f}
+/* Same motion for arrows drawn inline in custom code: footer Subscribe, newsletter popup, Book an event in the Contents menu */
+.teo-nlf button svg,#teo-nl .tn-btn svg,#teo-nl .tn-back svg,#teo-nav .nv-cta svg{translate:0 0;transition:translate .22s ease-out}
+@media (hover:hover) and (pointer:fine){
+.teo-nlf button:hover svg,#teo-nl .tn-btn:hover svg,#teo-nl .tn-back:hover svg,#teo-nav .nv-cta:hover svg{translate:4px 0}
+}
+.teo-nlf button:focus-visible svg,#teo-nl .tn-btn:focus-visible svg,#teo-nl .tn-back:focus-visible svg,#teo-nav .nv-cta:focus-visible svg{translate:4px 0}
+@media (prefers-reduced-motion:reduce){
+.t396 .tn-atom__button-icon,.teo-nlf button svg,#teo-nl .tn-btn svg,#teo-nl .tn-back svg,#teo-nav .nv-cta svg{transition:none}
+.t396 .tn-atom:hover .tn-atom__button-icon,.t396 .tn-atom:focus-visible .tn-atom__button-icon,.teo-nlf button:hover svg,.teo-nlf button:focus-visible svg,#teo-nl .tn-btn:hover svg,#teo-nl .tn-btn:focus-visible svg,#teo-nl .tn-back:hover svg,#teo-nl .tn-back:focus-visible svg,#teo-nav .nv-cta:hover svg,#teo-nav .nv-cta:focus-visible svg{translate:0 0}
+}
+/* TEO hover system: filled CTAs keep their colour, size and position on hover; the arrow is the only feedback.
+   (Tilda's per-button hover fill is overridden here with each button's own default colour.) Text links keep their subtle colour change. */
+#rec5681210003 .tn-elem[data-elem-id="1794326100100000043"] .tn-atom:hover,
+#rec5681248903 .tn-elem[data-elem-id="1794326200100000031"] .tn-atom:hover,
+#rec5681279303 .tn-elem[data-elem-id="1794326300100000009"] .tn-atom:hover,
+#rec5681289603 .tn-elem[data-elem-id="1794326400100000022"] .tn-atom:hover,
+#teo-nav .nv-cta:hover{background-color:#d65323!important;background:#d65323!important}
+#rec5681248903 .tn-elem[data-elem-id="1794326200100000012"] .tn-atom:hover{background-color:#fff3c0!important}
+.teo-nlf button:hover{background:#fefcf6!important}
+#teo-nl .tn-btn:hover{background:#0f0f0f!important}
+/* TEO fixes v7.1 (2026-12-01). Ticket Tailor booking popup on phones and tablets (touch screens): the cross is a plain black hand-drawn cross like every other popup of the site, never a framed orange square (the frame stays only for keyboard users on computers); the header clears the notch. */
+@media (hover:none),(pointer:coarse){
+html body .teo-tt .teo-tt__x,html body .teo-tt .teo-tt__x:focus,html body .teo-tt .teo-tt__x:focus-visible,html body .teo-tt .teo-tt__x:active{outline:none!important;border:0!important;box-shadow:none!important;color:#0f0f0f!important;background:none!important;-webkit-tap-highlight-color:transparent}
+html body .teo-tt .teo-tt__x svg,html body .teo-tt .teo-tt__x:focus svg,html body .teo-tt .teo-tt__x:focus-visible svg{transform:none!important}
+}
+@media (max-width:639px){
+html body .teo-tt .teo-tt__head{min-height:calc(60px + env(safe-area-inset-top,0px))!important;padding:env(safe-area-inset-top,0px) 12px 0 20px!important}
+html body .teo-tt .teo-tt__x{width:44px;height:44px}
+}
+/* TEO cross (2026-12-01): the hand-drawn cross of the Contents menu, as a mask, used by every popup cross on phones (v7.2, v7.3 below). */
+:root{--teo-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -5 428 420'%3E%3Cpath stroke='black' stroke-width='7' stroke-linejoin='round' d='M328.8 291.7C353.2 318.4 377.6 345.3 402.0 372.5C407.6 378.8 411.8 383.7 414.4 387.3C415.3 388.5 415.6 389.8 415.3 391.3C414.3 395.9 409.1 395.3 406.2 392.9C394.2 383.0 380.6 370.7 372.7 363.8C369.9 366.4 366.8 366.8 363.4 364.9C354.8 360.1 346.4 354.4 338.2 347.8C311.4 326.4 286.1 304.4 262.2 282.1C277.9 298.3 291.7 313.0 303.7 326.2C313.2 336.8 320.9 344.9 326.7 350.5C334.0 357.4 343.6 366.1 354.2 376.1C354.9 376.8 355.8 377.7 356.8 378.9C359.3 382.1 363.9 387.6 370.5 395.6C370.8 396.9 370.3 397.5 369.2 397.1C360.5 391.2 353.7 386.0 345.8 378.6C325.0 359.4 308.1 342.7 294.9 328.6C271.6 303.7 246.0 276.8 218.1 248.0C187.2 282.4 153.6 318.0 117.5 354.7C107.6 364.6 95.3 376.4 80.4 389.8C74.8 394.8 69.3 399.4 63.8 403.4C58.7 407.1 51.0 413.7 46.2 408.2C44.3 406.0 44.9 402.1 45.9 399.8C49.6 390.9 54.6 382.4 60.9 374.2C52.7 371.3 55.6 365.4 58.5 359.9C60.8 355.7 63.4 351.6 66.3 347.7C72.8 338.9 79.7 330.3 87.1 322.0C100.0 307.4 112.1 294.3 123.4 282.6C123.8 282.1 124.6 280.9 125.8 279.7C123.1 282.6 121.4 284.5 120.6 285.2C96.3 309.8 76.4 329.6 55.2 351.4C39.7 367.4 29.2 378.1 23.6 383.5C18.0 388.8 12.1 394.6 5.8 401.0C4.3 402.2 2.5 402.0 1.1 400.9C0.4 400.2 0.0 399.3 0.0 398.4C0.0 397.5 0.3 396.6 0.9 395.9C7.7 388.4 11.9 383.5 13.4 381.3C15.8 377.7 20.4 372.0 27.0 364.4C65.2 320.4 91.0 291.0 104.4 276.0C115.4 263.7 137.4 239.3 170.6 203.0C140.2 174.5 109.9 145.6 79.9 116.4C61.7 98.8 44.7 80.7 29.0 62.1C25.3 57.7 13.3 43.4 18.2 38.6C22.5 34.3 29.3 36.8 34.0 39.3C38.1 41.4 42.1 43.8 46.4 47.1C46.0 46.2 45.7 45.5 45.2 44.7C43.9 43.0 44.9 41.1 46.3 39.6C50.5 35.3 55.0 41.3 58.5 44.9C69.2 55.8 78.6 65.6 86.7 74.3C91.3 79.2 96.5 84.1 102.3 89.2C124.0 108.1 150.7 132.4 182.5 162.1C190.8 169.9 195.5 174.1 196.5 174.7C194.7 172.8 192.9 171.2 191.2 169.5C160.2 140.1 130.8 111.1 102.9 82.5C83.4 62.5 69.7 48.1 55.4 28.9C52.4 24.9 49.8 21.0 47.5 17.0C46.7 15.5 46.8 14.1 48.0 12.8C49.7 10.9 51.8 10.7 54.2 12.0C68.1 20.0 80.8 31.1 92.1 41.4C118.4 65.3 143.6 89.9 167.7 115.3C182.8 131.1 196.8 146.1 210.4 160.6C245.4 122.2 280.1 84.0 317.5 48.1C323.0 42.7 328.4 37.8 333.7 33.4C347.9 21.3 360.8 10.3 376.0 1.2C377.4 0.3 379.0 -0.6 380.8 0.5C382.6 1.6 383.1 3.4 382.1 5.7C381.0 8.1 379.9 10.2 378.6 11.9C381.0 12.0 382.9 13.0 384.6 14.7C388.8 19.2 387.1 26.3 384.4 31.8L411.9 9.9C412.8 9.2 413.8 8.9 414.9 9.0C416.0 9.1 417.0 9.6 417.8 10.4L418.0 10.6C418.3 11.0 418.6 11.4 418.8 11.9C419.0 12.4 419.1 12.9 419.1 13.5C419.1 14.0 419.0 14.5 418.8 15.0C418.5 15.5 418.2 16.0 417.9 16.3C414.1 19.9 410.5 23.1 407.0 25.9C391.5 38.5 380.2 47.6 373.1 53.5C372.2 54.2 371.4 55.1 370.8 56.0C355.7 79.8 338.7 99.6 318.4 121.8C298.4 143.6 274.3 169.3 246.0 198.8L249.6 202.3C271.1 178.9 292.4 156.2 313.6 134.0C341.3 105.1 367.3 82.1 401.4 51.8C404.3 49.1 407.6 46.5 411.1 43.9L411.5 44.3C410.6 45.8 409.3 47.2 407.8 48.7C376.6 78.8 351.4 103.7 321.1 136.0C299.2 159.5 277.0 183.5 254.4 208.1C270.7 226.0 280.4 237.0 283.8 241.1C287.3 245.5 291.1 249.5 295.2 252.9C314.7 269.6 334.6 285.7 354.4 302.6C363.9 310.6 372.2 319.0 381.7 327.9C386.5 332.3 391.8 338.4 397.6 346.0C399.1 348.0 401.1 351.0 398.8 353.2C397.2 354.7 395.1 355.0 392.7 354.0C388.2 352.2 383.8 349.9 379.3 347.1C377.1 345.8 376.7 343.0 379.4 341.4C383.1 342.3 385.3 344.3 388.4 345.8C388.6 345.7 388.6 345.6 388.6 345.5C386.2 343.0 383.4 340.3 380.1 337.4C371.9 330.0 363.8 322.6 355.7 315.1C349.9 309.6 341.0 301.9 328.8 291.7ZM315.1 88.2C316.3 87.0 317.2 86.1 317.8 85.5C334.5 70.9 351.0 57.0 367.2 43.9C371.8 38.4 378.8 28.4 379.0 20.8C376.0 19.4 373.6 19.8 371.7 21.9C368.8 25.4 366.2 28.6 363.9 31.3C346.2 52.8 330.7 70.9 317.4 85.8C316.7 86.6 315.9 87.4 315.1 88.2ZM359.7 24.5C337.7 41.7 316.3 61.7 297.2 81.6C275.4 104.4 248.7 133.1 217.1 167.7L221.7 172.3C243.3 151.8 262.6 132.9 279.7 115.6C281.9 113.3 294.4 99.8 317.3 74.9C323.8 67.8 331.1 59.5 339.1 50.0C340.1 48.7 346.9 40.4 359.7 24.6ZM64.8 27.9C68.0 32.1 71.4 36.2 75.1 40.4C84.7 51.0 94.2 61.2 103.8 70.9C124.9 92.4 145.9 113.4 166.9 133.9C181.4 148.1 193.3 159.8 202.6 169.1L204.6 166.9C176.5 135.6 147.4 104.9 117.0 75.0C102.5 60.6 87.5 46.8 72.1 33.5C70.8 32.3 68.4 30.5 64.8 27.9ZM128.3 151.5C113.2 135.0 104.4 125.4 101.8 122.6C95.5 115.8 87.0 105.9 76.2 92.8C68.2 83.0 61.0 73.0 54.8 62.8C47.8 57.2 40.8 52.1 33.5 47.5C31.0 45.8 28.2 44.4 25.3 43.3C27.0 46.1 29.5 49.8 33.0 54.3C37.9 60.8 43.6 67.5 50.1 74.4C75.8 101.4 101.7 127.2 128.0 151.8ZM346.8 75.0C315.6 101.7 285.1 129.0 257.5 158.9C252.3 164.5 244.2 173.2 233.3 185.1C235.9 187.3 238.0 190.3 240.6 192.5C279.1 151.8 314.4 115.5 346.8 75.0ZM180.5 192.3L189.2 183.6C162.2 158.7 146.2 143.7 140.9 138.6C114.4 112.7 100.0 98.7 97.7 96.3C90.4 89.2 84.4 84.6 74.1 76.2C82.0 86.0 89.0 94.3 95.0 101.1C123.4 133.1 151.9 163.5 180.5 192.3ZM140.9 249.1C153.6 236.2 166.8 223.7 180.4 211.5L177.7 209.0L140.9 249.0ZM87.8 350.3C105.1 335.1 121.7 319.3 137.6 302.7C156.9 282.5 178.7 259.4 202.9 233.3L195.8 226.1C157.4 267.9 121.4 309.3 87.8 350.2ZM336.6 334.7C331.7 329.7 325.9 323.7 319.2 316.6C296.3 292.1 274.8 268.8 254.7 246.8C248.4 239.8 242.4 233.6 236.8 228.0L227.5 238.2C250.1 259.2 272.2 279.4 293.7 298.8C307.9 311.5 322.2 323.5 336.6 334.7ZM176.4 236.6C173.4 239.7 170.6 242.5 168.2 245.2C163.0 250.9 160.1 254.1 159.7 254.6C135.5 280.3 112.1 305.9 89.5 331.4C82.9 338.8 76.8 346.2 71.2 353.6C67.9 358.1 65.1 362.7 62.8 367.4C64.6 366.5 65.9 365.3 66.9 364.0C99.2 321.0 136.4 280.4 176.4 236.6ZM54.3 400.0C54.3 400.1 54.3 400.2 54.4 400.3C54.5 400.3 54.6 400.3 54.7 400.3C64.9 392.5 74.8 384.2 84.4 375.1C92.9 367.0 103.0 357.6 109.5 351.2C145.4 315.5 179.6 279.3 212.3 242.6L208.5 238.8C181.3 268.1 158.8 291.9 140.9 310.3C122.3 329.4 104.7 347.1 84.5 363.4C79.9 367.2 75.6 369.8 71.9 371.2C65.2 380.5 59.3 390.1 54.3 400.0ZM354.8 334.6C350.5 330.3 342.9 321.9 332.0 309.6C318.5 294.2 304.2 280.0 289.1 267.0C297.4 275.8 313.7 293.1 338.2 318.9C346.4 327.6 351.9 332.9 354.5 334.9C354.7 335.0 354.8 334.9 354.8 334.6Z'/%3E%3C/svg%3E")}
+/* TEO fixes v7.2 (2026-12-01). On phones the booking window covers the whole screen, so its cross is the Contents menu cross: same drawing and stroke, same size, same place (19px from the screen edge). */
+@media (max-width:639px){
+html body .teo-tt .teo-tt__head{padding-right:19px!important}
+html body .teo-tt .teo-tt__x{position:relative;width:44px;height:44px}
+html body .teo-tt .teo-tt__x svg{opacity:0}
+html body .teo-tt .teo-tt__x::before{content:"";position:absolute;left:50%;top:50%;width:23.5px;height:23px;transform:translate(-50%,-50%);background:currentColor;-webkit-mask:var(--teo-x) center/contain no-repeat;mask:var(--teo-x) center/contain no-repeat;pointer-events:none}
+}
+/* TEO fixes v7.3 (2026-12-01). On phones every other popup cross (.teo-cx: Café menu, "You're on the list" and the other popups) is the same Contents menu cross with no orange frame on touch. The Café menu sheet is as wide as the screen, so its cross also moves to 19px from the screen edge like the menu cross; crosses inside smaller cards keep their place. */
+@media (max-width:639px){
+html body .teo-cx{position:relative;outline:none!important;-webkit-tap-highlight-color:transparent}
+html body .teo-cm-rec .teo-cx{translate:-13px 0}
+html body .teo-cx svg{opacity:0!important}
+html body .teo-cx::before{content:"";position:absolute;left:50%;top:50%;width:23.5px;height:23px;transform:translate(-50%,-50%);background:#0f0f0f;-webkit-mask:var(--teo-x) center/contain no-repeat;mask:var(--teo-x) center/contain no-repeat;pointer-events:none}
+}
+/* TEO fixes v7.4 (2026-12-01, owner's decision). The article bookmark (the orange reading ribbon on the right edge of journal articles) is switched off on every screen: it added one more moving element next to the scrollbar. */
+html body .teo-bm{display:none!important}
+/* TEO fixes v7.5 (2026-12-01). Block under every journal article (date, Books from this story, Next story): it reads as part of the article. The line above "Back to the journal" is the only divider (no second line, smaller gaps), pictures have square corners like every other picture of the site, and Next story ends with the same "Read the story" link as the journal cards, so on a phone it is clear that the card opens the next article. */
+html body .teo-js{padding-top:0;margin-top:-24px}
+html body .teo-js-meta{border-top:0;padding-top:0;gap:4px 16px}
+html body .teo-js-cv,html body .teo-js-nx img{border-radius:0!important}
+html body .teo-js-nx{margin-top:40px!important;padding-top:32px}
+html body .teo-js-nx>span:last-child::after{content:"Read the story \2192";display:inline-block;margin-top:16px;font:400 16px/21px "Work Sans",Arial,sans-serif;color:#0f0f0f;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){html body .teo-js-nx:hover>span:last-child::after{color:#d65323}}
+@media (max-width:640px){html body .teo-js{margin-top:-32px}html body .teo-js-nx{margin-top:32px!important;padding-top:28px}}
+/* Events page on phones: illustrations are sized by the script in the events page head so that each one covers the same visible area. */
+@media (max-width:767px){
+html body .teo-el .teo-tk-art img{max-height:none;max-width:100%;object-fit:contain}
+}
+
+/* ===== TEO audit fixes v1.3 ===== */
+/* "Book an event" in the Contents menu was set to the dark orange on desktop in its block: brand orange like the other filled buttons */
+html body .teo-mc-ov .tn-elem[data-elem-id="1794501000000000031"] .tn-atom.tn-atom{background-color:#d65323!important}
+@media (max-width:1199px){
+.t396 .tn-elem[data-elem-type="text"] .tn-atom a::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:28px;transform:translateY(-50%)}
+.t396 .tn-elem[data-elem-type="text"] .tn-atom a[href*="ig.me/"]::before{height:44px}
+.teo-tk-go,.teo-el-idea-go,.teo-bc2-all{position:relative}
+.teo-tk-go::before,.teo-el-idea-go::before,.teo-bc2-all::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+}
+@media (max-width:640px){html body .teo-tk-desc{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}}
+/* /books filters: a short result (e.g. Greek · 1 book) keeps the list at least one screen tall, so the footer does not jump up under the cursor */
+html body .teo-bc2 .teo-bc2-main{min-height:calc(100vh - 160px)}
+/* /books shelf rows: each shelf is clearly separated by its rule, with air above and below it, like the dividers in the journal */
+html body .teo-bc2 .teo-bc2-row{margin-top:72px;padding-top:40px;border-top:1px solid rgba(15,15,15,.2)}
+html body .teo-bc2 .teo-bc2-head + .teo-bc2-row{margin-top:40px}
+@media (max-width:767px){html body .teo-bc2 .teo-bc2-row{margin-top:48px;padding-top:28px}html body .teo-bc2 .teo-bc2-head + .teo-bc2-row{margin-top:28px}}
+/* /books card grid (a single shelf, search results): more air between cards, so each cover, title and Buy read as one item and rows do not run into each other */
+html body .teo-bc2 .teo-bc2-grid{row-gap:72px;column-gap:40px}
+@media (max-width:1199px){html body .teo-bc2 .teo-bc2-grid{row-gap:56px;column-gap:32px}}
+@media (max-width:767px){html body .teo-bc2 .teo-bc2-grid{row-gap:44px}}
+/* Link hover colour: dark text links on light backgrounds hover in the brand orange. The same links on /events ("Save my spot", "Write to us", "Show more") change colour too, as they do on Home. Links on orange / dark backgrounds keep their cream hover. */
+html body #allrecords .teo-l[style*="--teo-lh: #D65323"] a:hover,html body .teo-news-link a:hover{color:#d65323!important}
+html body .teo-el .teo-tk-go,html body .teo-el .teo-el-idea-go,html body .teo-el .teo-el-showmore{transition:color .2s}
+@media (hover:hover){html body .teo-el .teo-tk-go:hover,html body .teo-el .teo-el-idea-go:hover,html body .teo-el .teo-el-showmore:hover{color:#d65323}}
+@media (prefers-reduced-motion:reduce){html body .teo-el .teo-tk-go,html body .teo-el .teo-el-idea-go,html body .teo-el .teo-el-showmore{transition:none}}
+
+/* ===== TEO Ticket Tailor popup v1.5 ===== */
+.teo-tt{position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .2s ease}
+.teo-tt.is-open{opacity:1}
+.teo-tt__veil{position:absolute;inset:0;background:rgba(15,15,15,.55)}
+.teo-tt__card{position:relative;display:flex;flex-direction:column;width:100%;max-width:760px;height:min(86vh,780px);background:#fefcf6;border-radius:8px;box-shadow:0 24px 64px rgba(15,15,15,.25);overflow:hidden}
+.teo-tt__head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 12px 0 24px;border-bottom:1px solid rgba(15,15,15,.12)}
+.teo-tt__label{font-family:'Work Sans',Arial,sans-serif;font-size:14px;line-height:1.3;color:#5c574f}
+.teo-tt__title{font-family:'Instrument Serif',Georgia,serif;font-size:24px;line-height:1.1;color:#0f0f0f;margin:2px 0 0}
+/* the cross behaves exactly like the site's .teo-cx: svg turns 8deg and the colour goes orange on hover / keyboard focus */
+html body .teo-tt .teo-tt__x{flex:0 0 auto;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:#0f0f0f;display:flex;align-items:center;justify-content:center;border-radius:4px;transform:none;transition:color .16s cubic-bezier(.22,1,.36,1)}
+html body .teo-tt .teo-tt__x svg{display:block;width:24px;height:23px;overflow:visible;transform:none;transition:transform .16s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){html body .teo-tt .teo-tt__x:hover{color:#d65323;transform:none;transition-duration:.2s}html body .teo-tt .teo-tt__x:hover svg{transform:rotate(8deg);transition-duration:.2s}}
+html body .teo-tt .teo-tt__x:focus-visible{color:#d65323;outline:2px solid #d65323;outline-offset:2px;transform:none}
+html body .teo-tt .teo-tt__x:focus-visible svg{transform:rotate(8deg)}
+.teo-tt__body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 8px 0}
+.teo-tt__body .tt-widget,.teo-tt__body iframe{width:100%!important;border:0}
+.teo-tt__wait,.teo-tt__fallback{font-family:'Work Sans',Arial,sans-serif;font-size:16px;line-height:1.5;padding:24px 16px}
+.teo-tt__wait{color:#5c574f}
+.teo-tt__fallback{display:none;color:#0f0f0f}
+.teo-tt.is-slow .teo-tt__fallback{display:block}
+.teo-tt.is-slow .teo-tt__wait{display:none}
+.teo-tt__fallback a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.teo-tt .tt-widget-fallback{display:none}
+@media (max-width:639px){.teo-tt{padding:0}.teo-tt__card{max-width:none;height:100%;border-radius:0}.teo-tt__head{min-height:56px;padding:0 6px 0 20px}.teo-tt__title{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.teo-tt,html body .teo-tt .teo-tt__x,html body .teo-tt .teo-tt__x svg{transition:none!important}html body .teo-tt .teo-tt__x:hover svg,html body .teo-tt .teo-tt__x:focus-visible svg{transform:none!important}}
+html.teo-tt-lock,html.teo-tt-lock body{overflow:hidden!important}
+
+/* ===== TEO audit fixes v2.2 ===== */
+@media (min-width:769px) and (max-width:1199px){#rec5763458503 .tn-elem[data-elem-id="1794500500000000002"]{height:calc(100vw*422/768)!important}}
+@media (min-width:768px) and (max-width:1199px){#rec5763458503 .teo-tk-t .tn-atom{max-width:316px}}
+@media (min-width:1200px){
+.teo-cm-rec{--teo-cm-e:clamp(0px,calc(100vh - 654px),340px)}
+.teo-cm-rec .t396__artboard,.teo-cm-rec .t396__carrier,.teo-cm-rec .t396__filter{height:calc(654px + var(--teo-cm-e))!important}
+.teo-cm-rec .tn-elem[data-elem-id="1794716000000000051"],.teo-cm-rec .tn-elem[data-elem-id="1794716000000000052"]{height:calc(514px + var(--teo-cm-e))!important}
+.teo-cm-rec .tn-elem[data-elem-id="1794716000000000051"] .tn-atom,.teo-cm-rec .tn-elem[data-elem-id="1794716000000000052"] .tn-atom{height:100%!important}
+.teo-cm-rec .teo-cmf{height:calc(306px + var(--teo-cm-e))!important}
+}
+html body .teo-skip{position:fixed;left:16px;top:16px;z-index:2147483600;padding:12px 16px;border-radius:4px;background:#0f0f0f;color:#fefcf6!important;font:500 14px/1.2 'Work Sans',Arial,sans-serif;text-decoration:none;transform:translateY(-300%);transition:none}
+html body .teo-skip:focus{transform:none;outline:2px solid #fefcf6;outline-offset:-4px}
+#allrecords .t-rec[tabindex="-1"]:focus{outline:none}
+
+/* ===== TEO audit fixes v3 ===== */
+#rec5763458503 .tn-elem[data-elem-id="1794500500000000096"] .tn-atom__button-icon::before{background:currentColor!important;-webkit-mask:url("https://static.tildacdn.net/tila3665-3364-4137-b432-333162346230/92883.svg") center/contain no-repeat;mask:url("https://static.tildacdn.net/tila3665-3364-4137-b432-333162346230/92883.svg") center/contain no-repeat}
+.teo-bc2 .teo-bc2-crop{background:#f3ead0}
+.teo-bc2 .teo-bc2-crop.teo-cv-ok{background:transparent}
+.teo-nx{position:absolute;left:22px;right:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:50;display:none;box-sizing:border-box;color:#0f0f0f;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.teo-nx.is-on{display:block}
+.teo-nx__lb{display:block;margin:0 0 8px;font:400 14px/1.3 "Work Sans",Arial,sans-serif;color:#5c574f}
+.teo-nx__card{display:flex;align-items:stretch;min-height:96px;border-radius:8px;background:#fff3c0}
+.teo-nx__d{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-right:1px dashed rgba(15,15,15,.45);font:400 13px/1.2 "Work Sans",Arial,sans-serif;letter-spacing:.04em}
+.teo-nx__d b{font:400 28px/1 "Instrument Serif",Georgia,serif;color:#d65323;letter-spacing:0}
+.teo-nx__b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 16px}
+.teo-nx__k{font:400 13px/1.3 "Work Sans",Arial,sans-serif;color:#d65323}
+.teo-nx__t{font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:#0f0f0f;transition:color .2s}
+.teo-nx:focus{outline:none}
+.teo-nx:focus-visible .teo-nx__card{outline:2px solid #d65323;outline-offset:2px}
+@media (hover:hover){.teo-nx:hover .teo-nx__t{color:#d65323}}
+@media (min-width:640px){.teo-nx{display:none!important}}
+@media (prefers-reduced-motion:reduce){.teo-nx__t{transition:none}}
+
+/* ===== TEO events audience filter v1.1, /events only ===== */
+@media (min-width:1200px){html body .teo-el .teo-el-hd{grid-template-columns:minmax(0,1fr) 400px}}
+.teo-af{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.teo-af button{appearance:none;height:44px;padding:0 18px;border:1px solid #0f0f0f;border-radius:99px;background:transparent;color:#0f0f0f;font:400 14px/1 "Work Sans",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.teo-af button[aria-pressed="true"]{background:#d65323;border-color:#d65323;color:#fefcf6}
+@media (hover:hover){.teo-af button[aria-pressed="false"]:hover{background:#d65323;border-color:#d65323;color:#fefcf6}}
+.teo-af button:focus{outline:none}
+.teo-af button:focus-visible{outline:2px solid #d65323;outline-offset:3px}
+.teo-el .teo-af-off{display:none!important}
+.teo-af-empty{margin:0 0 32px;font:400 16px/1.5 "Work Sans",Arial,sans-serif;color:#0f0f0f}
+.teo-af-empty button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.teo-af button{transition:none}}
+
+/* ===== TEO audit fixes v4 ===== */
+.teo-bc2-langnote{margin:10px 0 0;font:400 13px/1.45 "Work Sans",Arial,sans-serif;color:#5c574f;max-width:280px}
+.teo-js{position:relative;background:#fefcf6;color:#0f0f0f;padding:8px 0 96px}
+.teo-js-in{box-sizing:border-box;margin:0 auto;padding:0 20px}
+.teo-js-meta{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid rgba(15,15,15,.2);padding-top:20px;font:400 14px/1.4 "Work Sans",Arial,sans-serif;color:#5c574f}
+.teo-js-h{margin:56px 0 24px;font:400 32px/1.1 "Instrument Serif",Georgia,serif;color:#0f0f0f}
+.teo-js-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:32px 24px;align-items:end}
+.teo-js-bk{display:flex;flex-direction:column;gap:8px}
+.teo-js-cv{display:block;position:relative;aspect-ratio:2/3;background:#f3ead0;border-radius:4px;overflow:hidden}
+.teo-js-cv img{width:100%;height:100%;object-fit:contain;display:block}
+.teo-js-bt{font:400 20px/1.15 "Instrument Serif",Georgia,serif;color:#0f0f0f}
+.teo-js-ba{font:400 14px/1.35 "Work Sans",Arial,sans-serif;color:#5c574f}
+.teo-js-br{display:flex;justify-content:space-between;align-items:center;margin-top:2px;font:500 14px/1.2 "Work Sans",Arial,sans-serif}
+.teo-js-br a{color:#0f0f0f;text-decoration:underline;text-underline-offset:3px;transition:color .2s;position:relative}
+.teo-js-br a::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+.teo-js-nx{display:flex;border-top:1px solid rgba(15,15,15,.2);padding-top:32px;gap:24px;align-items:center;text-decoration:none!important;color:#0f0f0f}
+.teo-js-nx img{flex:0 0 auto;width:200px;height:140px;object-fit:cover;border-radius:4px;background:#f3ead0}
+.teo-js-nl{display:block;font:400 13px/1.3 "Work Sans",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5c574f;margin-bottom:8px}
+.teo-js-nt{display:block;font:400 30px/1.1 "Instrument Serif",Georgia,serif;transition:color .2s}
+.teo-js-ne{display:block;margin-top:8px;font:400 15px/1.45 "Work Sans",Arial,sans-serif;color:#5c574f}
+@media (hover:hover){.teo-js-br a:hover,.teo-js-nx:hover .teo-js-nt{color:#d65323}}
+.teo-js a:focus{outline:none}.teo-js a:focus-visible{outline:2px solid #d65323;outline-offset:3px}
+@media (max-width:640px){.teo-js{padding-bottom:64px}.teo-js-h{font-size:28px;margin-top:44px}.teo-js-books{grid-template-columns:repeat(2,1fr);gap:28px 16px}.teo-js-nx{flex-direction:column;align-items:flex-start;gap:16px}.teo-js-nx img{width:100%;height:auto;aspect-ratio:3/2}.teo-js-nt{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.teo-js-br a,.teo-js-nt{transition:none}}
+
+/* ===== TEO feedback fixes v5: Come find us carousel at 769-1199 px; Home invitations without deck stacking on phones ===== */
+@media (min-width:769px) and (max-width:1199px){html body #rec5763524503 .tv-viewport{transform:translateY(calc((100vw - 768px) * .2))}}
+@media (max-width:639px){html body #rec5763458503 .teo-stk-l{position:relative!important;top:0!important;scale:none!important;filter:none!important}}
+/* ===== TEO tablet links v1.0 + footer arrow on phones (2026-12-01) ===== */
+.teo-tl-u{text-decoration:underline 1px;text-underline-offset:3px}.teo-tl-a{display:inline-block;width:12px;height:12px;margin-left:8px;vertical-align:-1px}.teo-tl-a svg{display:block;width:12px;height:12px}
+@media (max-width:767px){.tn-elem[data-elem-id="1794500900000000012"]{translate:-32px 0}}
