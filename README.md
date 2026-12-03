@@ -9,6 +9,7 @@ Now the head code only links to these two files through jsDelivr.
 | `css/teo.css` | All site CSS (the former "TEO styles" block), same rules, same order |
 | `js/teo.js` | The site-wide scripts, unchanged, in the same order, each with its note |
 | `modules/header-menu.js`, `footer.js`, `popups.js`, `common.js` | The four shared page modules ("TEO header & menu", "TEO footer", "TEO popups", "TEO common") that used to be pasted as 16 identical T131 blocks, one per page. Each Tilda block now holds one `<script src>` line at the same place, see `tilda-module-blocks.html` |
+| `css/fonts.css` | The site typefaces (@font-face, files on the Tilda CDN). Linked in Tilda Site settings → Fonts as the custom CSS file, so the Tilda editor shows the real fonts |
 | `tilda-head-code.html` | The exact code that goes into Tilda: Site Settings → More → HTML code for the HEAD |
 
 ## How to change a module
